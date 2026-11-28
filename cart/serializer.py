@@ -24,3 +24,11 @@ class AddToCartSerializer(serializers.Serializer):
     
     product_id = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all(), source="product")
     quantity = serializers.IntegerField(min_value=1, default=1)
+
+    def validate(self, attrs):
+        product = attrs["product"]
+
+        if not product.is_active:
+            raise serializers.ValidationError(
+                {"product_id": "این محصول در حال حاظر قابل خرید نیست"}
+            )
