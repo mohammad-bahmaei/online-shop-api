@@ -29,6 +29,13 @@ class AddToCartAPIView(APIView):
 
         cart, created = Cart.objects.get_or_create(user=request.user)
         cart_Item = CartItem.objects.filter(cart=cart, product=product).first()
+        current_quantity = cart_Item.quantity if cart_Item else 0
+
+        if current_quantity + quantity > product.stock:                     #current_quantity = تعداد محصول در سبد خرید     quantity = درخواست کاربر
+            return Response(
+                {"error": "موجودی محصول برای این تعداد کافی نیست"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
         
         if cart_Item:
             cart_Item.quantity += quantity
@@ -40,5 +47,6 @@ class AddToCartAPIView(APIView):
             {"message": "محصول شما با موفقیت اضافه شد"},
             status=status.HTTP_200_OK
         )
+    
 
     
