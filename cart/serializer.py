@@ -32,3 +32,4 @@ class AddToCartSerializer(serializers.Serializer):
             raise serializers.ValidationError(
                 {"product_id": "این محصول در حال حاظر قابل خرید نیست"}
             )
+        return attrs
