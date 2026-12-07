@@ -1,7 +1,7 @@
-from rest_framework.generics import RetrieveAPIView, DestroyAPIView
+from rest_framework.generics import RetrieveAPIView, DestroyAPIView, UpdateAPIView
 from rest_framework.permissions import IsAuthenticated
 from .models import Cart, CartItem
-from .serializer import CartSerializer, AddToCartSerializer, CartItemSerializer
+from .serializer import CartSerializer, AddToCartSerializer, CartItemSerializer, UpdateCartItemSerializer 
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -54,6 +54,14 @@ class RemoveFromCartAPIView(DestroyAPIView):
 
     def get_queryset(self):
         return CartItem.objects.filter(cart__user=self.request.user)
+
+class UpdateCartItemAPIView(UpdateAPIView):
     
+    serializer_class = UpdateCartItemSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return CartItem.objects.filter(cart__user=self.request.user)
+
 
     

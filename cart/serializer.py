@@ -3,6 +3,7 @@ from .models import CartItem, Cart
 from products.serializer import ProductSerializers
 from products.models import Product 
 
+
 class CartItemSerializer(serializers.ModelSerializer):
 
     product = ProductSerializers(read_only=True)
@@ -33,3 +34,21 @@ class AddToCartSerializer(serializers.Serializer):
                 {"product_id": "این محصول در حال حاظر قابل خرید نیست"}
             )
         return attrs
+
+
+class UpdateCartItemSerializer(serializers.ModelSerializer):
+    quantity = serializers.IntegerField(min_value=1)
+
+    class Meta:
+        model = CartItem
+        fields = ["quantity"]
+
+        def validate_quantity(self, value):
+            product = self.instance.product
+
+            if value > product.stock:
+                raise serializers.ValidationError(
+                    "موجودی محصول برای این خرید کافی نیست."
+                )
+            
+            return value
