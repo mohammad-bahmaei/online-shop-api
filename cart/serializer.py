@@ -43,12 +43,12 @@ class UpdateCartItemSerializer(serializers.ModelSerializer):
         model = CartItem
         fields = ["quantity"]
 
-        def validate_quantity(self, value):
-            product = self.instance.product
+    def validate_quantity(self, value):
+        product = self.instance.product
 
-            if value > product.stock:
-                raise serializers.ValidationError(
-                    "موجودی محصول برای این خرید کافی نیست."
-                )
-            
-            return value
+        if value > product.stock:
+            raise serializers.ValidationError(
+                "موجودی محصول برای این خرید کافی نیست."
+            )
+
+        return value
