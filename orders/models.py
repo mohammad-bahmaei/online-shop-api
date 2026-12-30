@@ -1,5 +1,6 @@
 from django.db import models
 from django.conf import settings
+from django.core.validators import MinValueValidator
 
 
 class Order(models.Model):
@@ -14,7 +15,7 @@ class Order(models.Model):
     ]
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="orders")
-    province = models.CharField(max_length=30)
+    province = models.CharField(max_length=30)#استان
     city = models.CharField(max_length=30)
     address = models.TextField()
     postal_code = models.CharField(max_length=10)
@@ -25,3 +26,17 @@ class Order(models.Model):
 
     def __str__(self):
         return f"Order {self.id} - {self.user}"
+
+
+
+
+class OrderItem(models.Model):
+    
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
+    product = models.ForeignKey("products.Product", on_delete=models.PROTECT)
+    quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)]) #تعداد خرید
+    price = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.product.name} - {self.quantity}"
